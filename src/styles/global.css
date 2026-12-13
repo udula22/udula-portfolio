@@ -59,6 +59,7 @@
 @layer base {
     html {
         color-scheme: dark;            /* dark scrollbars and form controls */
+        scroll-padding-top: 88px;   /* anchor jumps stop below the fixed navbar */
     }
     body {
         @apply bg-bg text-fg font-sans text-body antialiased;

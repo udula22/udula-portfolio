@@ -1,28 +1,26 @@
-import { ArrowUpRight } from 'lucide-react'
+import MainLayout from './layouts/MainLayout.jsx'
+import { navLinks } from './data/navigation.js'
 import { site } from './data/site.js'
 
-// Temporary test page. Real sections arrive in Phase 4.
 function App() {
-  const { headline, roles, lead } = site   // destructuring: pull fields out of the object
-
   return (
-      <main className="grid min-h-screen place-items-center p-8">
-        <div className="max-w-3xl space-y-6">
-          <p className="font-display text-2xl font-semibold">{site.name}</p>
-          <h1 className="font-display text-hero font-extrabold">
-            {headline.before} <span className="text-coral">{headline.highlight}</span> {headline.after}
+      <MainLayout>
+        {/* Temporary hero: replaced by the real Hero in 4.2 */}
+        <section id="top" className="grid min-h-screen place-items-center px-4">
+          <h1 className="font-display text-h2 font-extrabold">
+            {site.headline.before} <span className="text-coral">{site.headline.highlight}</span> {site.headline.after}
           </h1>
-          <p className="font-mono text-sm text-lilac">{roles.join(' · ')}</p>
-          <p className="text-lead text-fg-muted">{lead}</p>
-          <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3.5 font-semibold text-on-coral transition duration-200 ease-smooth hover:bg-coral-hover hover:shadow-glow"
-          >
-            View my work
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        </div>
-      </main>
+        </section>
+
+        {/* PLACEHOLDER sections so the nav links have targets */}
+        {navLinks.map((link) => (
+            <section key={link.id} id={link.id} className="grid min-h-screen place-items-center border-t border-line">
+              <h2 className="font-display text-h2 font-bold">
+                {link.label} <span className="text-fg-muted">(placeholder)</span>
+              </h2>
+            </section>
+        ))}
+      </MainLayout>
   )
 }
 
