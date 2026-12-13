@@ -1,48 +1,41 @@
+import { useState } from 'react'
+import { motion, useScroll, useMotionValueEvent } from 'motion/react'
 import { Menu } from 'lucide-react'
-import { navLinks } from "../data/navigation.js";
-import { site } from "../data/site.js";
+import { navLinks } from '../data/navigation.js'
+import { site } from '../data/site.js'
 
 export default function Navbar() {
+    // scrollY: how far the page has scrolled, tracked efficiently by Motion
+    const { scrollY } = useScroll()
+
+    // State: values that, when changed, make React re-render this component
+    const [isScrolled, setIsScrolled] = useState(false)
+    const [isHidden, setIsHidden] = useState(false)
+
+    // Runs every time scrollY changes
+    useMotionValueEvent(scrollY, 'change', (current) => {
+        const previous = scrollY.getPrevious() ?? 0
+        setIsScrolled(current > 24)                       // pill after 24px
+        setIsHidden(current > previous && current > 160)  // hide when scrolling DOWN past 160px
+    })
+
     return (
-        <header className="fixed inset-x-0 top-0 z-50">
+        <motion.header
+            className="fixed inset-x-0 top-0 z-50 px-3 pt-3"
+            animate={{ y: isHidden ? '-120%' : '0%' }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onFocusCapture={() => setIsHidden(false)}   // keyboard users: show it when anything inside gets focus
+        >
             <nav
                 aria-label="Main"
-                className="mx-auto flex max-w-[1240px] items-center justify-between px-4 py-5 md:px-8"
+                className={`mx-auto flex items-center justify-between rounded-full border px-4 py-3 transition-[max-width,background-color,border-color,box-shadow] duration-300 ease-smooth md:px-6 ${
+                    isScrolled
+                        ? 'max-w-[960px] border-line bg-surface/95 shadow-card'
+                        : 'max-w-[1240px] border-transparent'
+                }`}
             >
-                {/* Logo: first name + coral dot, links back to the top */}
-                <a href="#top" className="font-display text-lg font-bold">
-                    {site.firstName}
-                    <span className="text-coral">.</span>
-                </a>
-
-                {/* Desktop links: hidden below 1024px (lg) */}
-                <ul className="hidden items-center gap-8 lg:flex">
-                    {navLinks.map((link) => (
-                        <li key={link.id}>
-                            <a
-                                href={`#${link.id}`}
-                                className="text-[15px] text-fg-muted transition-colors duration-150 hover:text-fg"
-                            >
-                                {link.label}
-                            </a>
-                        </li>
-                    ))}
-                    <li>
-                        <a href={site.cvUrl} download className="text-[15px] font-semibold text-coral hover:text-coral-hover">
-                            CV
-                        </a>
-                    </li>
-                </ul>
-
-                {/* Mobile menu button: only below lg. It opens the menu in Part D */}
-                <button
-                    type="button"
-                    aria-label="Open menu"
-                    className="grid size-11 place-items-center rounded-full border border-line-strong lg:hidden"
-                >
-                    <Menu size={20} aria-hidden="true" />
-                </button>
+                {/* ...logo, <ul> and button exactly as before... */}
             </nav>
-        </header>
+        </motion.header>
     )
 }
