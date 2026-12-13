@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*  Design tokens: Udula Liyanaarachchi Portfolio
+   Anything inside @theme becomes BOTH a Tailwind class and a CSS variable.
+   --color-coral  ->  bg-coral, text-coral, border-coral  AND  var(--color-coral) */
+@theme {
+    /* Remove Tailwind's default palette */
+    --color-*: initial;
+
+    --color-bg: #0f0f12;
+    --color-surface: #1a1a1f;
+    --color-surface-raised: #22222a;
+    --color-line: #2a2a31;
+    --color-line-strong: #71717d;
+    --color-fg: #f5f3ee;          /* design system "text" */
+    --color-fg-muted: #a3a2ab;    /* design system "text-muted" */
+    --color-coral: #ff6b5b;
+    --color-coral-hover: #ff8577;
+    --color-on-coral: #0f0f12;
+    --color-lilac: #b8b5ff;
+    --color-lime: #d4ff3f;
+    --color-on-lime: #0f0f12;
+    --color-danger: #ff4d6d;
+
+    /* Fonts (files are added in Step 3; fallbacks show until then) */
+    --font-display: "Syne", "Arial Black", system-ui, sans-serif;
+    --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+    /* Fluid type: clamp(smallest, preferred, largest) */
+    --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+    --text-hero--line-height: 0.95;
+    --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+    --text-h2--line-height: 1.05;
+    --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+    --text-h3--line-height: 1.25;
+    --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    --text-lead--line-height: 1.55;
+    --text-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --text-body--line-height: 1.6;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    /* Shadows */
+    --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 12px 32px rgb(0 0 0 / 0.35);
+    --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 60px rgb(0 0 0 / 0.55);
+    --shadow-glow: 0 16px 48px rgb(255 107 91 / 0.28);
+
+    /* Motion easings from the design system */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ===== Base styles: defaults for plain HTML elements ===== */
+@layer base {
+    html {
+        color-scheme: dark;            /* dark scrollbars and form controls */
+    }
+    body {
+        @apply bg-bg text-fg font-sans text-body antialiased;
+    }
+    :focus-visible {                 /* keyboard focus ring: lime budget #1 */
+        outline: 2px solid var(--color-lime);
+        outline-offset: 3px;
+    }
+    ::selection {
+        background: var(--color-coral);
+        color: var(--color-on-coral);
+    }
+}
+
+/* Respect the OS "reduce motion" setting for any CSS animation */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
