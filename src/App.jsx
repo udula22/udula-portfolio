@@ -1,29 +1,26 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './styles/global.css'
+import { ArrowUpRight } from 'lucide-react'
+import { site } from './data/site.js'
 
-// Temporary: checks that the design tokens work. Replaced in Phase 4.
+// Temporary test page. Real sections arrive in Phase 4.
 function App() {
+  const { headline, roles, lead } = site   // destructuring: pull fields out of the object
+
   return (
       <main className="grid min-h-screen place-items-center p-8">
-        <div className="max-w-xl space-y-6">
-          <p className="font-mono text-sm text-lilac">// design tokens test</p>
+        <div className="max-w-3xl space-y-6">
+          <p className="font-display text-2xl font-semibold">{site.name}</p>
           <h1 className="font-display text-hero font-extrabold">
-            Crafting <span className="text-coral">Imagination</span>
+            {headline.before} <span className="text-coral">{headline.highlight}</span> {headline.after}
           </h1>
-          <p className="text-lead text-fg-muted">
-            Transforming ideas into interactive digital experiences.
-          </p>
-          <div className="flex gap-3">
-            <button className="rounded-full bg-coral px-6 py-3.5 font-semibold text-on-coral transition duration-200 ease-smooth hover:bg-coral-hover hover:shadow-glow">
-              View my work
-            </button>
-            <button className="rounded-full border border-line-strong px-6 py-3.5 font-medium transition duration-200 hover:border-fg">
-              Get in touch
-            </button>
-          </div>
+          <p className="font-mono text-sm text-lilac">{roles.join(' · ')}</p>
+          <p className="text-lead text-fg-muted">{lead}</p>
+          <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3.5 font-semibold text-on-coral transition duration-200 ease-smooth hover:bg-coral-hover hover:shadow-glow"
+          >
+            View my work
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </main>
   )
