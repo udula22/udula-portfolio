@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
@@ -8,6 +8,9 @@ import { categories } from '../data/categories.js'
 
 // Plugins must be registered once before use
 gsap.registerPlugin(useGSAP, SplitText)
+
+// Load the 3D scene (and all of three.js) as a separate file, only when the hero needs it
+const HeartScene = lazy(() => import('../components/three/HeartScene.jsx'))
 
 export default function Hero() {
     const { name, headline, roles, lead } = site
@@ -131,12 +134,11 @@ export default function Hero() {
                     </div>
                 </div>
 
-                {/* Right: reserved space for the 3D heart (5 of 12 columns) */}
+                {/* Right: the Shattered Heart (decorative, so hidden from screen readers) */}
                 <div aria-hidden="true" className="relative h-[320px] sm:h-[420px] lg:col-span-5 lg:h-[560px]">
-                    {/* PLACEHOLDER: replaced by the Shattered Heart canvas in Part C */}
-                    <div className="flex h-full items-center justify-center rounded-[28px] border border-dashed border-line-strong font-mono text-sm text-fg-muted">
-                        3D model (placeholder)
-                    </div>
+                    <Suspense fallback={null}>
+                        <HeartScene />
+                    </Suspense>
                 </div>
             </div>
         </section>
