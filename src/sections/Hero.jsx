@@ -91,8 +91,8 @@ export default function Hero() {
                     >
                         {headline.before}{' '}
                         <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-coral">
-              {headline.highlight}
-            </span>{' '}
+                            {headline.highlight}
+                        </span>{' '}
                         {headline.after}
                     </h1>
 
@@ -104,10 +104,10 @@ export default function Hero() {
                     >
                         {roles.map((role) => (
                             <li key={role.label} className="flex items-center gap-2">
-                <span
-                    aria-hidden="true"
-                    className={`size-2 rounded-[2px] ${categories[role.category].swatch}`}
-                />
+                                <span
+                                    aria-hidden="true"
+                                    className={`size-2 rounded-[2px] ${categories[role.category].swatch}`}
+                                />
                                 {role.label}
                             </li>
                         ))}
@@ -136,9 +136,13 @@ export default function Hero() {
 
                 {/* Right: the Shattered Heart (decorative, so hidden from screen readers) */}
                 <div aria-hidden="true" className="relative h-[320px] sm:h-[420px] lg:col-span-5 lg:h-[560px]">
-                    <Suspense fallback={null}>
-                        <HeartScene />
-                    </Suspense>
+                    {/* NEW: the canvas extends 64px above and below the column,
+                        so the glow can fade out instead of being cut off at the edge */}
+                    <div className="absolute -inset-y-16 inset-x-0">
+                        <Suspense fallback={null}>
+                            <HeartScene />
+                        </Suspense>
+                    </div>
                 </div>
             </div>
         </section>
