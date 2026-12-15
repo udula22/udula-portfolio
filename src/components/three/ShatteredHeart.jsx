@@ -41,6 +41,7 @@ export default function ShatteredHeart() {
     const tiltRef = useRef(null) // outer group: leans toward the mouse
     const spinRef = useRef(null) // inner group: slow rotation
     const glowRef = useRef(null)
+    const coreMaterialRef = useRef(null) // NEW: the core's material, which we change every frame
     const pointer = useRef({ x: 0, y: 0 })
     const spread = useRef(SPREAD_IDLE)
     const [hovered, setHovered] = useState(false)
@@ -63,7 +64,13 @@ export default function ShatteredHeart() {
         return { shards, core }
     }, [scene])
 
-    const glowTexture = useMemo(createGlowTexture, [])
+    // NEW: put the core's material in a ref after render, so useFrame may change it
+    useEffect(() => {
+        coreMaterialRef.current = core?.material ?? null
+    }, [core])
+
+    // CHANGED: inline arrow function, as the hooks lint rule expects
+    const glowTexture = useMemo(() => createGlowTexture(), [])
     useEffect(() => () => glowTexture.dispose(), [glowTexture]) // free GPU memory on unmount
 
     // Hover only makes sense on devices with a mouse
@@ -97,7 +104,8 @@ export default function ShatteredHeart() {
 
         // 2. Heartbeat: short bright peaks instead of a smooth wave
         const beat = animate ? 1 + 0.3 * Math.pow((Math.sin(time * 2.2) + 1) / 2, 6) : 1
-        if (core?.material) core.material.emissiveIntensity = CORE_GLOW * beat
+        const coreMaterial = coreMaterialRef.current // CHANGED: go through the ref
+        if (coreMaterial) coreMaterial.emissiveIntensity = CORE_GLOW * beat
         if (glowRef.current) {
             glowRef.current.material.opacity = Math.min(1, (0.45 + spread.current) * beat)
         }
