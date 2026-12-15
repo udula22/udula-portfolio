@@ -23,13 +23,13 @@
     --color-danger: #ff4d6d;
 
     /* Fonts (files are added in Step 3; fallbacks show until then) */
-    --font-display: "Syne", "Arial Black", system-ui, sans-serif;
-    --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+    --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
     --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
     /* Fluid type: clamp(smallest, preferred, largest) */
-    --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
-    --text-hero--line-height: 0.95;
+    --text-hero: clamp(2.75rem, 1.5rem + 4.2vw, 5rem);
+    --text-hero--line-height: 1;
     --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
     --text-h2--line-height: 1.05;
     --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);

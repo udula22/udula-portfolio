@@ -4,7 +4,11 @@ export const site = {
     firstName: 'Udula',
     cvUrl: '/cv/Udula_Liyanaarachchi_CV.pdf', // PLACEHOLDER: file added later to public/cv/
     headline: { before: 'Crafting', highlight: 'Imagination', after: 'Across Dimensions.' },
-    roles: ['Creative Developer', 'Game Developer', '3D Artist'],
+    roles: [
+        { label: 'Creative Developer', category: 'web' },
+        { label: 'Game Developer', category: 'games' },
+        { label: '3D Artist', category: '3d' },
+    ],
     lead: 'Transforming ideas into interactive digital experiences.',
     email: 'udulaliyanaarachchi2004@gmail.com',
     socials: [
