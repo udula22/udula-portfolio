@@ -14,6 +14,7 @@ export default function MainLayout({ children }) {
             </a>
             <Navbar />
             <main id="main">{children}</main>
+            <div aria-hidden="true" className="film-grain" />
         </MotionConfig>
     )
 }

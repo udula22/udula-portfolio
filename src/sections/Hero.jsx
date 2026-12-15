@@ -5,6 +5,7 @@ import { SplitText } from 'gsap/SplitText'
 import { useGSAP } from '@gsap/react'
 import { site } from '../data/site.js'
 import { categories } from '../data/categories.js'
+import HeroGlow from '../components/HeroGlow.jsx'
 
 // Plugins must be registered once before use
 gsap.registerPlugin(useGSAP, SplitText)
@@ -76,7 +77,8 @@ export default function Hero() {
     )
 
     return (
-        <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
+        <section ref={sectionRef} id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+            <HeroGlow />
             <div className="mx-auto grid min-h-svh max-w-[1240px] items-center gap-12 px-4 pb-16 pt-32 md:px-8 lg:grid-cols-12 lg:gap-8">
                 {/* Left: text (7 of 12 columns on desktop) */}
                 <div className="lg:col-span-7">
